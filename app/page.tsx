@@ -55,6 +55,10 @@ const currency = new Intl.NumberFormat("de-DE", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const rateFormat = new Intl.NumberFormat("de-DE", {
+  minimumFractionDigits: 6,
+  maximumFractionDigits: 6,
+});
 const localDate = new Intl.DateTimeFormat("de-DE", {
   day: "2-digit",
   month: "short",
@@ -860,7 +864,7 @@ export default function Home() {
                         <td title="Berechneter Beginn der Auszahlungsepoche; kein tatsächlicher Claim-Zeitpunkt" className="whitespace-nowrap px-4 py-3.5 text-[#bdc9db]">{localDate.format(reward.timestamp * 1000)}</td>
                         <td className="px-4 py-3.5"><span title={reward.poolIds.join(", ")} className="inline-flex items-center gap-1.5 text-[#d1dceb]">{reward.poolIds.length === 1 ? `${reward.poolIds[0].slice(0, 5)}…` : reward.poolIds.length > 1 ? `${reward.poolIds[0].slice(0, 5)}… +${reward.poolIds.length - 1}` : "—"}<span className="grid h-4 w-4 place-items-center rounded-full bg-[#b9f574] text-[#17251c]"><Icon name="arrow" className="h-2.5 w-2.5" /></span></span></td>
                         <td className="whitespace-nowrap px-4 py-3.5 text-right font-medium tabular-nums">{adaFormat.format(reward.ada)}</td>
-                        <td title={isAnnouncedReward(reward) ? "Noch keine historische Kursbewertung: die Ausschüttung steht aus" : reward.priceTimestamp === null ? "Kein CoinGecko-Datenpunkt für denselben UTC-Kalendertag" : `CoinGecko-Datenpunkt: ${localDate.format(reward.priceTimestamp * 1000)}`} className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-[#bfcbdd]">{isAnnouncedReward(reward) ? "nach Ausschüttung" : reward.priceEur === null ? "—" : currency.format(reward.priceEur)}</td>
+                        <td title={isAnnouncedReward(reward) ? "Noch keine historische Kursbewertung: die Ausschüttung steht aus" : reward.priceTimestamp === null ? "Kein CoinGecko-Datenpunkt für denselben UTC-Kalendertag" : `CoinGecko-Datenpunkt: ${localDate.format(reward.priceTimestamp * 1000)}`} className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-[#bfcbdd]">{isAnnouncedReward(reward) ? "nach Ausschüttung" : reward.priceEur === null ? "—" : `${rateFormat.format(reward.priceEur)} €`}</td>
                         <td className="whitespace-nowrap px-4 py-3.5 text-right font-medium tabular-nums">{isAnnouncedReward(reward) ? "offen" : reward.valueEur === null ? "—" : currency.format(reward.valueEur)}</td>
                         <td className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-[#bdc9db]">{cumulative == null ? "—" : currency.format(cumulative)}</td>
                       </tr>
